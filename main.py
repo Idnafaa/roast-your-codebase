@@ -12,7 +12,7 @@ scarier than a suite that fails.
 import os
 
 # The roast, kept as one literal so the output is byte-exact.
-ROAST = (
+LINE = (
     "Our repo's only test is test_it_works.py, and it asserts True. "
     "It passes. It has always passed. "
     "That is the scariest sentence in this codebase."
@@ -32,11 +32,16 @@ def validate_line(line: str) -> None:
     assert line.strip(), "entry must not be only whitespace"
 
 
-def main() -> None:
-    validate_line(ROAST)
+def write_entry(line: str) -> None:
+    """Validate the line, then write it with no trailing newline."""
+    validate_line(line)
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
-        f.write(ROAST)
+        f.write(line)
+
+
+def main() -> None:
+    write_entry(LINE)
 
 
 if __name__ == "__main__":
